@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-white font-sans antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at top left, rgba(99, 102, 241, 0.16), transparent 28%),
+      radial-gradient(circle at top right, rgba(6, 182, 212, 0.12), transparent 24%),
+      linear-gradient(180deg, #020617 0%, #0f172a 35%, #111827 100%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-primary/40 text-white;
+  }
+
+  a,
+  button,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.05] backdrop-blur-2xl shadow-[0_10px_40px_rgba(15,23,42,0.28)];
+  }
+
+  .glass-hover {
+    @apply glass transition-all duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:shadow-[0_18px_60px_rgba(59,130,246,0.12)];
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-20 md:py-28;
+  }
+
+  .section-container {
+    @apply mx-auto max-w-7xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-primary/30 px-6 py-3.5 font-medium
+           bg-gradient-to-r from-primary to-secondary text-white transition-all duration-300
+           hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 font-medium
+           glass-hover text-white;
+  }
+
+  .section-title {
+    @apply mb-4 text-3xl font-display font-bold leading-tight text-white md:text-4xl lg:text-5xl;
+  }
+
+  .section-subtitle {
+    @apply max-w-2xl text-lg leading-8 text-slate-400;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
